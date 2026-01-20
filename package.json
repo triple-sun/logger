@@ -1,0 +1,68 @@
+{
+  "name": "@triplesunn/logger",
+  "version": "0.0.1",
+  "description": "A simple logger",
+  "scripts": {
+		"test": "jest",
+		"build": "rimraf build && tsc",
+		"format": "npx @biomejs/biome format ./src --write",
+		"lint": "npx @biomejs/biome lint ./src",
+		"prepare": "husky"
+	},	
+  "keywords": [
+    "logging"
+  ],
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "files": [ "build/**/*" ],
+  "engines": {
+    "node": ">= 18",
+    "npm": ">= 8.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "Simon Kononets <sploit.strannik@gmail.com>",
+	"license": "ISC",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/triple-sun/breadline.git"
+	},
+	"bugs": {
+		"url": "https://github.com/triple-sun/breadline/issues"
+	},
+	"homepage": "https://github.com/triple-sun/breadline#readme",
+  "devDependencies": {
+		"@biomejs/biome": "2.3.11",
+		"@types/jest": "^29.5.14",
+		"@types/node": "^22.9.0",
+		"husky": "^9.1.7",
+		"jest": "^29.0.0",
+		"lint-staged": "^15.5.2",
+		"rimraf": "^5.0.10",
+		"ts-jest": "^29.2.5",
+		"typescript": "^5.9.3"
+	},
+	"jest": {
+		"moduleFileExtensions": [
+			"js",
+			"json",
+			"ts"
+		],
+		"rootDir": "./src",
+		"testRegex": ".*\\.spec\\.ts$",
+		"transform": {
+			"^.+\\.(t|j)s$": "ts-jest"
+		},
+		"collectCoverageFrom": [
+			"**/*.(t|j)s"
+		],
+		"coverageDirectory": "../coverage",
+		"testEnvironment": "node"
+	},
+	"lint-staged": {
+		"*": [
+			"biome check --no-errors-on-unmatched --files-ignore-unknown=true"
+		]
+	}
+}
